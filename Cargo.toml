@@ -1,0 +1,17 @@
+[package]
+name = "stm32n6-blinky"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[dependencies]
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+panic-halt = "1"
+stm32n6 = { version = "0.16", default-features = false, features = ["stm32n657", "rt"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = 2
